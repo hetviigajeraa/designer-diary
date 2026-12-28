@@ -1,5 +1,7 @@
 # Designer Diary
 
+[![checks](https://github.com/hetviigajeraa/designer-diary/actions/workflows/checks.yml/badge.svg)](https://github.com/hetviigajeraa/designer-diary/actions/workflows/checks.yml)
+
 A women's fashion store where the order is placed on the site and confirmed on WhatsApp.
 
 ![Designer Diary home page](docs/screenshots/home.webp)
