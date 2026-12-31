@@ -10,7 +10,7 @@ for (const file of ['.env', '.env.production']) {
 }
 const site = (process.env.VITE_SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
 const api = process.env.VITE_API_URL?.replace(/\/$/, '');
-const paths = ['/', '/shop', '/new-arrivals', '/collections/shirts', '/collections/t-shirts', '/collections/tote-bags',
+const paths = ['/', '/shop', '/new-arrivals', '/collections/hoodies', '/collections/jackets', '/collections/shirts', '/collections/t-shirts', '/collections/tote-bags',
   '/collections/accessories', '/about', '/contact', '/faqs', '/shipping-policy', '/returns-policy', '/privacy-policy', '/terms'];
 
 try {

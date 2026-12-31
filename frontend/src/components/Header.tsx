@@ -6,7 +6,8 @@ import { useAuth } from '../context/Auth';
 import { useScrollLock } from './Motion';
 
 export const COLLECTIONS = [
-  ['Shirts', '/collections/shirts'], ['T-Shirts', '/collections/t-shirts'],
+  ['Hoodies', '/collections/hoodies'], ['Jackets', '/collections/jackets'],
+  ['T-Shirts', '/collections/t-shirts'], ['Shirts', '/collections/shirts'],
   ['Tote Bags', '/collections/tote-bags'], ['Accessories', '/collections/accessories'],
 ] as const;
 
@@ -50,7 +51,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => panel === 'mega' && setPanel(null)}>
       {settings?.announcement && <p className="eyebrow truncate bg-wine px-4 py-2 text-center text-paper">{settings.announcement}</p>}
-      <div className={`transition-colors duration-500 ${clear ? 'text-paper' : 'border-b border-line bg-paper/95 text-ink backdrop-blur'}`}>
+      <div className={`transition-colors duration-500 ${clear ? 'text-ink' : 'border-b border-line bg-paper/95 text-ink backdrop-blur'}`}>
         <div className="wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 md:h-[72px]">
           <div className="flex items-center">
             <button type="button" className="p-1 lg:hidden" aria-label="Menu" aria-expanded={panel === 'menu'} onClick={() => setPanel(panel === 'menu' ? null : 'menu')}>
@@ -63,7 +64,7 @@ export function Header() {
               <NavLink to="/contact" className={nav}>Contact</NavLink>
             </nav>
           </div>
-          <Link to="/" aria-label="Designer Diary home"><Logo light={clear} className="h-[52px] md:h-[62px]" /></Link>
+          <Link to="/" aria-label="Designer Diary home"><Logo className="h-[52px] md:h-[62px]" /></Link>
           <div className="flex items-center justify-end gap-3 md:gap-5">
             <button type="button" aria-label="Search" onClick={() => setPanel(panel === 'search' ? null : 'search')}><Icon d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5" /></button>
             <Link to={session ? '/account' : '/login'} aria-label="Account" className="hidden sm:block"><Icon d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c1-4 4-6 8-6s7 2 8 6" /></Link>
@@ -100,7 +101,7 @@ export function Header() {
         {panel === 'search' && (
           <motion.form key="search" role="search" onSubmit={search} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="border-b border-line bg-paper">
             <div className="wrap flex gap-3 py-4">
-              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} maxLength={80} placeholder="Search shirts, totes, hoops…" aria-label="Search products" className="input" />
+              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} maxLength={80} placeholder="Search hoodies, tees, totes…" aria-label="Search products" className="input" />
               <button className="btn-dark">Search</button>
             </div>
           </motion.form>

@@ -2,7 +2,7 @@
 
 [![checks](https://github.com/hetviigajeraa/designer-diary/actions/workflows/checks.yml/badge.svg)](https://github.com/hetviigajeraa/designer-diary/actions/workflows/checks.yml)
 
-A women's fashion store where the order is placed on the site and confirmed on WhatsApp.
+A unisex fashion store where the order is placed on the site and confirmed on WhatsApp.
 
 ![Designer Diary home page](docs/screenshots/home.webp)
 
@@ -10,7 +10,7 @@ A women's fashion store where the order is placed on the site and confirmed on W
 |---|---|
 | ![Shop](docs/screenshots/shop.webp) | ![Product page](docs/screenshots/product.webp) |
 
-*Screenshots use the sample catalogue. Photos are stock images from Pexels, not the label's products.*
+*Screenshots use the sample catalogue. The clothes are AI-generated placeholders, not the label's products.*
 
 ## The problem
 
@@ -22,6 +22,7 @@ The store keeps the conversation and adds the missing record. Checkout reserves 
 
 ## Features
 
+- **Homepage:** clothes hang on a rail and turn to face you as you move along it, by mouse, touch or keyboard
 - **Storefront:** search, filters, colour and size variants, wishlist, guest bag that merges on sign-in, order tracking
 - **Admin:** products and images, categories, orders with notes and history, customers, store settings
 - **Accounts:** email sign-in, saved addresses, optional phone OTP
@@ -103,7 +104,7 @@ An order exists in your dashboard even if the customer never sends the message.
 
 ## Before launch
 
-- Replace the sample products and the illustrated placeholder artwork in `frontend/public/art` with your photography. The homepage artwork files are `hero.svg`, `editorial.svg`, `story.svg` and `footer.svg`; the homepage lookbook and gallery file names are listed in `frontend/src/pages/Home.tsx`.
+- Replace the sample products and placeholder images with your own. The homepage clothes are in `frontend/public/rail` and listed in `frontend/src/lib/garments.ts`, which explains how to hang a real product.
 - Add your WhatsApp number, contact details and return policy in Admin → Settings.
 - Have the privacy, terms, shipping and returns text reviewed for your business. It is starter wording, not legal advice.
 

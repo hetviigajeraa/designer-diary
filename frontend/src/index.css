@@ -7,6 +7,7 @@
   --color-ink: #17111f;
   --color-paper: #fefdff;
   --color-cream: #f3eef9;
+  --color-studio: #f5f4f2; /* the homepage: a plain studio wall, so the clothes carry the colour */
   --color-line: #e4dcee;
   --color-mute: #6a6275;
   --color-wine: #31045c;
@@ -46,6 +47,12 @@
   .skeleton { @apply animate-pulse rounded-xl bg-cream; }
   .table { @apply w-full min-w-[640px] text-left text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-3 [&_th]:px-3 [&_th]:py-2 [&_th]:text-xs [&_th]:font-medium [&_th]:text-mute; }
 }
+
+/* Hanging cut-outs are shown whole wherever a photo would fill its frame */
+img[src^="/rail/"] { object-fit: contain; }
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
 
 .dot-grid { background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px); background-size: 22px 22px; }
 

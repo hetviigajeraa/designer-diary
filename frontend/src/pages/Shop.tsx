@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, message } from '../lib/api';
 import { useAsync } from '../lib/hooks';
@@ -9,7 +9,7 @@ import type { ProductSummary } from '../lib/types';
 import { useStore } from '../context/Store';
 import { useToast } from '../context/Toast';
 import { ProductGrid } from '../components/ProductCard';
-import { Empty, PageHead } from '../components/ui';
+import { Empty } from '../components/ui';
 
 type Page = { items: ProductSummary[]; total: number };
 type Facets = { sizes: string[]; colors: string[]; minPrice: number; maxPrice: number };
@@ -67,20 +67,30 @@ export function Shop({ title, flag, search }: { title?: string; flag?: 'new'; se
   const active = ['size', 'color', 'minPrice', 'maxPrice'].filter((k) => params.get(k)).length;
 
   return (
-    <>
-      <PageHead eyebrow={search ? 'Search results' : 'The collection'} title={heading} text={info?.description} />
-      <div className="wrap pb-24">
+    <div className="bg-studio">
+      <header className="px-5 pt-36 md:px-10 md:pt-44">
+        <h1 className="text-6xl leading-[0.9] tracking-[-0.055em] [overflow-wrap:anywhere] md:text-[11vw]">{heading}</h1>
+        {info?.description && <p className="mt-5 max-w-md text-mute md:mt-7">{info.description}</p>}
+        <nav aria-label="Collections" className="no-bar -mx-5 mt-10 flex gap-6 overflow-x-auto px-5 text-lg md:-mx-10 md:mt-14 md:gap-9 md:px-10 md:text-2xl">
+          {[{ name: 'All', to: '/shop', on: !category && !flag && !search }, { name: 'New', to: '/new-arrivals', on: !!flag },
+            ...categories.map((c) => ({ name: c.name, to: `/collections/${c.slug}`, on: c.slug === category }))].map((t) => (
+            <Link key={t.to} to={t.to} aria-current={t.on ? 'page' : undefined}
+              className={`shrink-0 border-b-2 pb-3 tracking-[-0.03em] transition-colors ${t.on ? 'border-rouge text-rouge' : 'border-transparent text-mute hover:text-ink'}`}>{t.name}</Link>
+          ))}
+        </nav>
+      </header>
+      <div className="px-5 pb-24 md:px-10 md:pb-32">
         {search && (
-          <form role="search" className="mb-8 flex max-w-xl gap-3" onSubmit={(e) => { e.preventDefault(); set('q', term.trim() || null); }}>
+          <form role="search" className="my-8 flex max-w-xl gap-3" onSubmit={(e) => { e.preventDefault(); set('q', term.trim() || null); }}>
             <input className="input" value={term} maxLength={80} onChange={(e) => setTerm(e.target.value)} aria-label="Search products" placeholder="What are you looking for?" />
             <button className="btn-dark">Search</button>
           </form>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 py-4">
           <button type="button" className="chip" aria-expanded={open} onClick={() => setOpen(!open)}>Filters{active ? ` (${active})` : ''}</button>
           <span className="text-sm text-mute" aria-live="polite">{first.data ? `${first.data.total} pieces` : ''}</span>
           <label className="flex items-center gap-2 text-xs">Sort
-            <select className="chip bg-paper" value={params.get('sort') ?? 'newest'} onChange={(e) => set('sort', e.target.value === 'newest' ? null : e.target.value)}>
+            <select className="chip bg-transparent" value={params.get('sort') ?? 'newest'} onChange={(e) => set('sort', e.target.value === 'newest' ? null : e.target.value)}>
               <option value="newest">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>
             </select>
           </label>
@@ -88,10 +98,10 @@ export function Shop({ title, flag, search }: { title?: string; flag?: 'new'; se
         <AnimatePresence initial={false}>
           {open && facets.data && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-              <div className="grid gap-8 border-b border-line py-6 md:grid-cols-3">
+              <div className="grid gap-8 border-b border-ink/15 pb-8 pt-2 md:grid-cols-3">
                 {([['Size', 'size', facets.data.sizes], ['Colour', 'color', facets.data.colors]] as const).map(([name, key, values]) => values.length > 0 && (
                   <fieldset key={key}>
-                    <legend className="eyebrow mb-3">{name}</legend>
+                    <legend className="mb-3 text-sm">{name}</legend>
                     <div className="flex flex-wrap gap-2">
                       {values.map((v) => { const on = params.get(key)?.split(',').includes(v); return <button key={v} type="button" aria-pressed={on} className={`chip ${on ? 'chip-on' : ''}`} onClick={() => toggle(key, v)}>{v}</button>; })}
                     </div>
@@ -103,7 +113,7 @@ export function Shop({ title, flag, search }: { title?: string; flag?: 'new'; se
                   for (const k of ['minPrice', 'maxPrice']) { const v = String(f.get(k) ?? ''); if (v) next.set(k, v); else next.delete(k); }
                   setParams(next, { replace: true });
                 }}>
-                  <p className="eyebrow mb-3">Price ({inr(facets.data.minPrice)} – {inr(facets.data.maxPrice)})</p>
+                  <p className="mb-3 text-sm">Price ({inr(facets.data.minPrice)} – {inr(facets.data.maxPrice)})</p>
                   <div className="flex gap-2">
                     <input name="minPrice" type="number" min="0" className="input" placeholder="Min" aria-label="Minimum price" defaultValue={params.get('minPrice') ?? ''} />
                     <input name="maxPrice" type="number" min="0" className="input" placeholder="Max" aria-label="Maximum price" defaultValue={params.get('maxPrice') ?? ''} />
@@ -116,7 +126,7 @@ export function Shop({ title, flag, search }: { title?: string; flag?: 'new'; se
         </AnimatePresence>
         {active > 0 && <button type="button" className="link mt-3 text-sm" onClick={() => { const next = new URLSearchParams(); if (q) next.set('q', q); setParams(next, { replace: true }); }}>Clear filters</button>}
 
-        <div className="mt-8">
+        <div className="mt-4">
           {first.error ? <Empty title="Couldn’t load products" text={first.error} action="Try again" onAction={() => void first.reload()} />
             : items && !items.length ? <Empty title="No pieces found" text="Try a different search or fewer filters." to="/shop" action="Shop all" />
             : <ProductGrid products={items} loading={first.loading} />}
@@ -128,6 +138,6 @@ export function Shop({ title, flag, search }: { title?: string; flag?: 'new'; se
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

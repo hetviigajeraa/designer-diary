@@ -20,6 +20,8 @@ export const MEDIA = {
     pexels(6774357, 600), pexels(8307328, 600), pexels(13068886, 600),
     pexels(4830930, 600), pexels(15964167, 600), pexels(34468167, 600),
   ],
+  /** Homepage lookbook, "Off the rack" */
+  lookbook: [8307328, 15964167, 6774357, 30871364, 4835019, 12395682, 6786706, 8932841].map((id) => pexels(id, 900)),
   categories: {
     shirts: pexels(8307328, 900),
     't-shirts': pexels(9164743, 900),

@@ -209,7 +209,7 @@ export function HomeFaq() {
     <section className="wrap py-24">
       <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-20">
         <div>
-          <h2 className="display"><SplitText text="Women’s shirts, tees, totes and accessories" /></h2>
+          <h2 className="display"><SplitText text="Unisex shirts, tees, totes and accessories" /></h2>
           <p className="mt-5 max-w-sm text-sm text-mute">Affordable, contemporary fashion for everyday dressing, ordered simply on WhatsApp.</p>
         </div>
         <div className="divide-y divide-line self-start border-y border-line">

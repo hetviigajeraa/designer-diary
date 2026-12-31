@@ -16,7 +16,7 @@ export function useSeo({ title, description, image, jsonLd, noindex }: {
   const ld = jsonLd ? JSON.stringify(jsonLd) : '';
   useEffect(() => {
     const full = title.includes('Designer Diary') ? title : `${title} | Designer Diary`;
-    const desc = (description || "Contemporary, affordable women's fashion by Designer Diary.").slice(0, 160);
+    const desc = (description || "Contemporary, affordable unisex fashion by Designer Diary.").slice(0, 160);
     const url = (SITE || window.location.origin) + window.location.pathname;
     document.title = full;
     meta('name', 'description', desc);

@@ -8,7 +8,7 @@
    2. `supabase/migrations/0002_functions.sql`
    3. `supabase/migrations/0003_rls.sql`
    4. `supabase/migrations/0004_storage.sql`
-   5. `supabase/seed.sql` — optional sample products. Run it once only.
+   5. `supabase/seed.sql` — optional sample products. Run it once only. For the collection shown on the homepage, run `npm run add-collection -w backend` after filling in `backend/.env`.
 3. Never run `supabase/tests/*` on a Supabase project; they are for a local throwaway database.
 
 With the Supabase CLI instead: `supabase init`, `supabase link --project-ref <ref>`, `supabase db push`.

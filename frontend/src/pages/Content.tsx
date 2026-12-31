@@ -9,14 +9,14 @@ import { ParallaxImage, Reveal, ScrollWords } from '../components/Motion';
 import { Area, Empty, Field, PageHead, Select } from '../components/ui';
 
 export function About() {
-  useSeo({ title: 'About Designer Diary', description: 'Affordable, contemporary, trendy women’s fashion.' });
+  useSeo({ title: 'About Designer Diary', description: 'Affordable, contemporary, trendy unisex fashion.' });
   return (
     <>
       <PageHead eyebrow="Our diary" title="Fashion for real, everyday stories." />
       <ParallaxImage src={MEDIA.editorial} alt="Clothing rails with neutral-toned pieces" className="h-[60vh]" eager />
       <div className="wrap py-28"><ScrollWords text="We make style feel personal and possible: modern shirts, easy tees, hard-working totes and the small accessories that finish a look." className="mx-auto max-w-4xl text-center text-3xl font-medium leading-tight md:text-5xl" /></div>
       <div className="wrap grid gap-5 pb-24 md:grid-cols-3">
-        {[['Contemporary', 'Pieces chosen for how young women dress now.'], ['Affordable', 'Trends that respect your budget.'], ['Personal', 'Order on WhatsApp and talk to a real person.']].map(([t, d], i) => (
+        {[['Contemporary', 'Unisex pieces chosen for how people dress now.'], ['Affordable', 'Trends that respect your budget.'], ['Personal', 'Order on WhatsApp and talk to a real person.']].map(([t, d], i) => (
           <Reveal key={t} delay={i * 0.1}><div className="card h-full"><h2 className="font-serif text-3xl italic">{t}</h2><p className="mt-3 text-sm text-mute">{d}</p></div></Reveal>
         ))}
       </div>
